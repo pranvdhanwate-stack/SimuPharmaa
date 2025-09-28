@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SimuPharma - The Virtual Pharma Lab</title>
+    <link rel="stylesheet" href="style.css?v=27">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">
+                <h1>🔬 SimuPharma</h1>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="nav-active">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="instruments.html">Instruments</a></li>
+                    <li><a href="quiz.html">Quiz Zone</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-full-screen">
+            <div class="hero-content">
+                <h2>Unlock the Lab, Anywhere.</h2>
+                <p>An interactive platform for mastering pharmaceutical analysis.</p>
+                <a href="#introduction" class="btn">Begin Exploration</a>
+            </div>
+
+            <div class="hero-cards-container">
+                <a href="hplc.html" class="hero-card">
+                    <div class="card-inner">
+                        <div class="card-icon">🧪</div>
+                        <h3>HPLC</h3>
+                        <p>Liquid Chromatography</p>
+                    </div>
+                </a>
+                <a href="ftir.html" class="hero-card">
+                     <div class="card-inner">
+                        <div class="card-icon">📈</div>
+                        <h3>FTIR</h3>
+                        <p>Infrared Spectroscopy</p>
+                    </div>
+                </a>
+                <a href="gc.html" class="hero-card">
+                     <div class="card-inner">
+                        <div class="card-icon">🔥</div>
+                        <h3>Gas Chromatography</h3>
+                        <p>Volatile Analysis</p>
+                    </div>
+                </a>
+                <a href="mass_spec.html" class="hero-card">
+                     <div class="card-inner">
+                        <div class="card-icon">⚛️</div>
+                        <h3>Mass Spectrometry</h3>
+                        <p>Molecular Weight</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section id="introduction" class="intro-section">
+            <div class="container">
+                <div class="card hidden">
+                    <h2>Welcome to SimuPharma</h2>
+                    <p>SimuPharma is a sophisticated educational platform designed to demystify complex laboratory instruments. Through detailed theory and state-of-the-art web simulations, we provide an accessible, hands-on learning environment for pharmacy students worldwide, bridging the gap between theory and practice.</p>
+                </div>
+            </div>
+        </section>
+        
+        </main>
+
+    <footer>
+        <p>&copy; 2025 SimuPharma | Developed by Pranav & Piyush, PRCOP</p>
+    </footer>
+
+    <script>
+        // --- Scroll Animation for content below the hero ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        const hiddenElements = document.querySelectorAll('.hidden');
+        hiddenElements.forEach((el) => observer.observe(el));
+
+        // --- 3D Tilt Effect for Hero Cards ---
+        const cards = document.querySelectorAll('.hero-card');
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 10; // Adjust divisor for sensitivity
+                const rotateY = (centerX - x) / 10; // Adjust divisor for sensitivity
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>

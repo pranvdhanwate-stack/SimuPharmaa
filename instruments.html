@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instruments - SimuPharma</title>
+    <link rel="stylesheet" href="style.css?v=27">
+</head>
+<body class="instruments-page-body">
+    <header>
+        <div class="container">
+            <h1><a href="index.html">🔬 SimuPharma</a></h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="instruments.html" class="nav-active">Instruments</a></li>
+                    <li><a href="quiz.html">Quiz Zone</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="page-title-container">
+                <h2 class="section-title">Instrument Directory</h2>
+                <p>Select an instrument to learn its principles, watch a demo, and launch the simulator.</p>
+            </div>
+            
+            <div class="instrument-grid">
+                <a href="hplc.html" class="hero-card">
+                    <div class="card-inner">
+                        <div class="card-icon">🧪</div>
+                        <h3>HPLC</h3>
+                        <p>High-Performance Liquid Chromatography</p>
+                    </div>
+                </a>
+                <a href="ftir.html" class="hero-card">
+                     <div class="card-inner">
+                        <div class="card-icon">📈</div>
+                        <h3>FTIR Spectroscopy</h3>
+                        <p>Identify functional groups in molecules.</p>
+                    </div>
+                </a>
+                <a href="gc.html" class="hero-card">
+                     <div class="card-inner">
+                        <div class="card-icon">🔥</div>
+                        <h3>Gas Chromatography</h3>
+                        <p>Analyze compounds that can be vaporized.</p>
+                    </div>
+                </a>
+                <a href="mass_spec.html" class="hero-card">
+                     <div class="card-inner">
+                        <div class="card-icon">⚛️</div>
+                        <h3>Mass Spectrometry</h3>
+                        <p>Measure a compound's molecular weight.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 SimuPharma | Developed by Pranav & Piyush, PRCOP</p>
+    </footer>
+
+    <script>
+        // --- 3D Tilt Effect for Instrument Cards ---
+        const cards = document.querySelectorAll('.hero-card');
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
